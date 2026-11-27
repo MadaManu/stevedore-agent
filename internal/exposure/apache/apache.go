@@ -260,13 +260,13 @@ func (p *Provider) reloadApache() error {
 }
 
 func resolveReloadCommand(sitesDir string) string {
-	if apachectl, err := exec.LookPath("apachectl"); err == nil {
-		return apachectl + " graceful"
-	}
-
 	candidate := filepath.Join(filepath.Dir(sitesDir), "bin", "apachectl")
 	if info, err := os.Stat(candidate); err == nil && info.Mode()&0o111 != 0 {
 		return candidate + " graceful"
+	}
+
+	if apachectl, err := exec.LookPath("apachectl"); err == nil {
+		return apachectl + " graceful"
 	}
 
 	return "apachectl graceful"
